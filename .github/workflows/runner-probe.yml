@@ -1,0 +1,29 @@
+name: runner-probe
+on:
+  workflow_dispatch:
+
+jobs:
+  probe-arm64:
+    runs-on: macos-26
+    steps:
+      - run: |
+          uname -m
+          sw_vers
+          xcodebuild -version || true
+          ls /Applications | grep -i xcode || true
+  probe-intel:
+    runs-on: macos-26-intel
+    steps:
+      - run: |
+          uname -m
+          sw_vers
+          xcodebuild -version || true
+          ls /Applications | grep -i xcode || true
+  probe-macos15:
+    runs-on: macos-15
+    steps:
+      - run: |
+          uname -m
+          sw_vers
+          xcodebuild -version || true
+          ls /Applications | grep -i xcode || true
